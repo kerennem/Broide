@@ -1,0 +1,7 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f0f0f0"/>
+  <circle cx="200" cy="150" r="80" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <line x1="100" y1="100" x2="300" y2="200" stroke="#333" stroke-width="3"/>
+  <polygon points="150,50 250,50 200,100" fill="#d0d0d0" stroke="#333" stroke-width="2"/>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial" font-size="16" fill="#333">Test Image for Embroidery</text>
+</svg>

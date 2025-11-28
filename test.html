@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Drawing Test</title>
+  <style>
+    #wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    #baseImage {
+      display: block;
+      max-width: 600px;
+    }
+    #overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <img id="baseImage" src="https://via.placeholder.com/600x400" alt="test"/>
+    <svg id="overlay" width="600" height="400"></svg>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    let currentLine = null;
+
+    overlay.addEventListener("click", (e) => {
+      const rect = overlay.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      console.log("click at", x, y);
+
+      if (!currentLine) {
+        // start new polyline
+        currentLine = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        currentLine.setAttribute("fill", "none");
+        currentLine.setAttribute("stroke", "red");
+        currentLine.setAttribute("stroke-width", "2");
+        currentLine.points.appendItem(overlay.createSVGPoint());
+        overlay.appendChild(currentLine);
+      }
+      const pt = overlay.createSVGPoint();
+      pt.x = x; pt.y = y;
+      currentLine.points.appendItem(pt);
+    });
+
+    // finish path with Enter key
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && currentLine) {
+        console.log("finished path");
+        currentLine = null;
+      }
+    });
+  </script>
+</body>
+</html>
